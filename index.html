@@ -175,6 +175,28 @@
   </div>
 </section>
 
+<!-- ============ BIBLIOTHĒCA PATRUM ============ -->
+<section id="patrum">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Bibliothēca Patrum</h2>
+      <p data-i18n="patrum_intro">Los Padres de la Iglesia, adaptados a tu nivel para leerlos en su propio latín.</p>
+    </div>
+    <div class="grid" id="grid-patrum"></div>
+  </div>
+</section>
+
+<!-- ============ VĪTAE SĀNCTŌRUM ============ -->
+<section id="sanctorum">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Vı̄tae Sānctōrum</h2>
+      <p data-i18n="sanctorum_intro">Las vidas de los santos, narradas en latín y graduadas a tu nivel.</p>
+    </div>
+    <div class="grid" id="grid-sanctorum"></div>
+  </div>
+</section>
+
 <!-- ================= COLECCIÓN ================= -->
 <section id="coleccion">
   <div class="wrap">
@@ -246,6 +268,14 @@ const VULGATA = [
   { n:"V · Āctūs Apostolōrum",     c:"vi_5.jpg", a:"https://www.amazon.com/dp/B0HPY2YV12", s:"muestra_vi5.pdf" },
   { n:"VI · Epistulae Paulı̄",      c:"vi_6.jpg", a:"https://www.amazon.com/dp/B0HRVTHCGH", s:"muestra_vi6.pdf" },
   { n:"VII · Epist. et Apocalypsis",c:"vi_7.jpg",a:"https://www.amazon.com/dp/B0HSCBKDZY", s:"muestra_vi7.pdf" }
+];
+
+/* ---- Colecciones «Ā Vulgātā ad Patrēs».
+   sec = seccion (patrum|sanctorum), coll = nombre colección, n = etiqueta,
+   c = portada, a = Amazon (vacío = aún no publicado), s = muestra, soon = próximamente ---- */
+const PATRES = [
+  { sec:"patrum",    coll:"Bibliothēca Patrum", n:"I · Acta martyrum", c:"acta_martyrum.jpg", a:"", s:"", soon:true },
+  { sec:"sanctorum", coll:"Vı̄tae Sānctōrum",    n:"I · Polycarpus",    c:"polycarpus.jpg",    a:"https://www.amazon.com/dp/B0HWNCW8BN", s:"muestra_polycarpus.pdf", soon:false }
 ];
 
 /* ===========================================================
@@ -466,6 +496,66 @@ langBtn.addEventListener('click', e=>{ e.stopPropagation(); langBox.classList.co
 document.addEventListener('click', e=>{ if(!langBox.contains(e.target)) closeLang(); });
 document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeLang(); });
 
+/* ---------- Textos (15 idiomas) de las colecciones Ā Vulgātā ad Patrēs ---------- */
+const PATRUM_INTRO={
+ es:"Los Padres de la Iglesia, adaptados a tu nivel para leerlos en su propio latín.",
+ en:"The Church Fathers, adapted to your level so you can read them in their own Latin.",
+ la:"Patrēs Ecclēsiae, ad gradum tuum accommodātī, ut suā Latīnitāte legantur.",
+ de:"Die Kirchenväter, deinem Niveau angepasst, um sie in ihrem eigenen Latein zu lesen.",
+ fr:"Les Pères de l'Église, adaptés à ton niveau pour les lire dans leur propre latin.",
+ it:"I Padri della Chiesa, adattati al tuo livello per leggerli nel loro latino.",
+ pt:"Os Padres da Igreja, adaptados ao teu nível para os leres no seu próprio latim.",
+ ro:"Părinții Bisericii, adaptați la nivelul tău, ca să-i citești în latina lor.",
+ pl:"Ojcowie Kościoła, dostosowani do twojego poziomu, by czytać ich po łacinie.",
+ hr:"Crkveni oci, prilagođeni tvojoj razini, da ih čitaš na njihovu latinskom.",
+ hu:"Az egyházatyák, a te szintedhez igazítva, hogy saját latinjukon olvasd őket.",
+ el:"Οι Πατέρες της Εκκλησίας, προσαρμοσμένοι στο επίπεδό σου, για να τους διαβάζεις στα λατινικά τους.",
+ tl:"Ang mga Ama ng Simbahan, iniakma sa iyong antas para mabasa sa kanilang sariling Latin.",
+ ko:"교부들을 당신의 수준에 맞게 다듬어, 그들의 라틴어로 읽습니다.",
+ ja:"教父たちを、あなたのレベルに合わせ、彼ら自身のラテン語で読めるように。"
+};
+const SANCT_INTRO={
+ es:"Las vidas de los santos, narradas en latín y graduadas a tu nivel.",
+ en:"The lives of the saints, told in Latin and graded to your level.",
+ la:"Vītae sānctōrum, Latīnē nārrātae et ad gradum tuum temperātae.",
+ de:"Die Lebensbilder der Heiligen, auf Latein erzählt und deinem Niveau angepasst.",
+ fr:"Les vies des saints, racontées en latin et adaptées à ton niveau.",
+ it:"Le vite dei santi, narrate in latino e graduate al tuo livello.",
+ pt:"As vidas dos santos, narradas em latim e graduadas ao teu nível.",
+ ro:"Viețile sfinților, povestite în latină și adaptate la nivelul tău.",
+ pl:"Żywoty świętych, opowiedziane po łacinie i dostosowane do twojego poziomu.",
+ hr:"Životi svetaca, ispripovijedani na latinskom i prilagođeni tvojoj razini.",
+ hu:"A szentek élete, latinul elbeszélve és a te szintedhez igazítva.",
+ el:"Οι βίοι των αγίων, αφηγημένοι στα λατινικά και προσαρμοσμένοι στο επίπεδό σου.",
+ tl:"Ang mga buhay ng mga santo, isinalaysay sa Latin at iniakma sa iyong antas.",
+ ko:"성인들의 생애를, 라틴어로 이야기하고 당신의 수준에 맞췄습니다.",
+ ja:"聖人たちの生涯を、ラテン語で語り、あなたのレベルに合わせて。"
+};
+Object.keys(T).forEach(function(l){
+  if(PATRUM_INTRO[l]) T[l].patrum_intro=PATRUM_INTRO[l];
+  if(SANCT_INTRO[l])  T[l].sanctorum_intro=SANCT_INTRO[l];
+});
+
+/* ---------- Ficha de volumen de las colecciones Patrēs ---------- */
+function patresCard(b,lang){
+  const t=T[lang];
+  const ph=`<div class="ph"><div class="ph-series">${b.coll}</div><div class="ph-title">${b.n}</div></div>`;
+  const img=b.c?`<img src="covers/${b.c}" alt="${b.n}" onerror="this.remove()">`:'';
+  const badge=b.soon?`<span class="badge soon">${t.badge_soon}</span>`:`<span class="badge pub">${t.badge_pub}</span>`;
+  let act='';
+  if(b.a) act+=`<a class="mini fill" href="${b.a}" target="_blank" rel="noopener">${t.btn_amazon}</a>`;
+  if(b.s) act+=`<a class="mini line" href="muestras/${b.s}" target="_blank" rel="noopener">${t.btn_sample}</a>`;
+  if(b.soon) act+=`<span class="mini soon">${t.badge_soon}</span>`;
+  return `<article class="card">
+    <div class="cover">${ph}${img}${badge}</div>
+    <div class="card-body">
+      <div class="ser">${b.coll}</div>
+      <h3 style="font-size:20px">${b.n}</h3>
+      <div class="card-actions" style="margin-top:4px">${act}</div>
+    </div>
+  </article>`;
+}
+
 /* ---------- Render de una ficha de libro ---------- */
 function bookCard(b,lang){
   const t=T[lang];
@@ -518,6 +608,10 @@ function renderBooks(lang){
   put('grid-workbooks','workbooks');
   const gv=document.getElementById('grid-vulgata');
   if(gv) gv.innerHTML = VULGATA.map(b=>viCard(b,lang)).join('');
+  const gp=document.getElementById('grid-patrum');
+  if(gp) gp.innerHTML = PATRES.filter(b=>b.sec==='patrum').map(b=>patresCard(b,lang)).join('');
+  const gs=document.getElementById('grid-sanctorum');
+  if(gs) gs.innerHTML = PATRES.filter(b=>b.sec==='sanctorum').map(b=>patresCard(b,lang)).join('');
 }
 
 /* ---------- Cambio de idioma ---------- */
