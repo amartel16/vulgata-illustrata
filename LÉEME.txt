@@ -1,0 +1,46 @@
+WEB · Lingua Latīna ad Vulgātam legendam / Vulgāta Illūstrāta
+=============================================================
+
+QUÉ ES ESTO
+-----------
+Una web estática lista para subir a Netlify. Todo está en index.html
+(diseño, los 10 idiomas y el catálogo de libros). No necesitas instalar
+nada ni saber programar para usarla.
+
+VERLA EN TU ORDENADOR
+---------------------
+Haz doble clic en index.html y se abre en el navegador.
+(Las portadas de relleno y los textos funcionan sin internet; las
+banderitas y la tipografía se ven bien con conexión.)
+
+SUBIRLA A NETLIFY (gratis)
+--------------------------
+1. Entra en https://app.netlify.com y crea una cuenta (ver más abajo).
+2. En el panel, pestaña "Sites", arrastra ESTA CARPETA ENTERA (llavl-web)
+   a la zona que dice "Drag and drop your site output folder here".
+3. En segundos tendrás una dirección tipo nombre-al-azar.netlify.app.
+   Puedes cambiar el nombre en Site settings > Change site name, o
+   conectar tu propio dominio más adelante.
+4. Para actualizar la web, vuelves a arrastrar la carpeta y se
+   reemplaza. (También puedes conectarla a GitHub si algún día quieres.)
+
+AÑADIR / CAMBIAR LIBROS
+-----------------------
+Abre index.html con el Bloc de notas (o cualquier editor) y busca
+"CATÁLOGO DE LIBROS". Cada libro es una línea entre llaves { }.
+- Para un PRÓXIMO LANZAMIENTO nuevo: copia una línea con where:"upcoming"
+  y status:"soon".
+- Cuando se publique, pon su enlace en amazon:"..." y cambia
+  status:"soon" por status:"pub" (y where:"readers" o "workbooks").
+
+PORTADAS Y MUESTRAS
+-------------------
+Lee covers/LÉEME.txt y muestras/LÉEME.txt. Resumen: dejas los archivos
+en esas carpetas con el nombre indicado y la web los coge sola.
+
+ENLACES QUE QUEDAN POR RELLENAR (los pones tú)
+----------------------------------------------
+- Facebook: en index.html, busca "CAMBIA el enlace de Facebook".
+- Amazon de los cuadernos (Liber Exercitiōrum I y II): están publicados
+  pero no tengo sus enlaces; ponlos en amazon:"..." de cada uno.
+- Enlaces de Amazon de Vīdimus et audīvimus y del resto, al publicarse.

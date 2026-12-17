@@ -1,0 +1,15 @@
+PORTADAS
+========
+Pon aquí las imágenes de las portadas (JPG o PNG). Nombres que ya
+espera la web (puedes cambiarlos en index.html, en la sección BOOKS):
+
+  antiochia.jpg       -> Antiochīa (Libro I)
+  graecia.jpg         -> Graecia (Libro II)
+  ejercicios1.jpg     -> Liber Exercitiōrum I
+  ejercicios2.jpg     -> Liber Exercitiōrum II
+  vidimus.jpg         -> Vīdimus et audīvimus (Libro III)
+
+Mientras no haya imagen, sale una portada de relleno con tu paleta
+(crema, vino, oro). En cuanto pongas el archivo con ese nombre, la
+web lo usa sola. Recomendado: imágenes verticales, formato 2:3
+(por ejemplo 800 x 1200 px).

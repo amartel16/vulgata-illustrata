@@ -1,0 +1,11 @@
+MUESTRAS EN PDF
+===============
+Pon aquí los PDF de muestra de cada libro. Nombre que ya espera la web:
+
+  muestra_antiochia.pdf   -> botón "Muestra en PDF" de Antiochīa
+
+Para activar la muestra de otro libro, en index.html busca ese libro
+en la sección BOOKS y escribe el nombre del archivo en el campo
+sample, por ejemplo:  sample:"muestra_graecia.pdf"
+
+Si el campo sample está vacío (""), no sale el botón de muestra.
