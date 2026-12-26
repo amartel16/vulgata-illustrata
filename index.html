@@ -257,7 +257,7 @@ const BOOKS = [
   { title:"Liber Exercitiōrum II", descKey:"desc_ex2", cover:"ejercicios2.jpg", amazon:"https://www.amazon.com/dp/B0HW2F9L75", sample:"muestra_ejercicios2.pdf", status:"pub", where:"workbooks", series:"Graecia" },
 
   { title:"Vı̄dimus et audı̄vimus",  descKey:"desc_vidimus", cover:"vidimus.jpg", amazon:"https://www.amazon.com/dp/B0HW183NCW", sample:"muestra_vidimus.pdf", status:"pub", where:"readers", series:"Liber III" },
-  { title:"Liber Exercitiōrum III",descKey:"desc_ex3",     cover:"",           amazon:"", sample:"", status:"soon", where:"upcoming", series:"Vı̄dimus et audı̄vimus" }
+  { title:"Liber Exercitiōrum III",descKey:"desc_ex3", cover:"ejercicios3.jpg", amazon:"https://www.amazon.com/dp/B0HXVJ5XTV", sample:"muestra_ejercicios3.pdf", status:"pub", where:"workbooks", series:"Vı̄dimus et audı̄vimus" }
 ];
 
 /* ---- Tomos de Vulgāta Illūstrāta (galería con enlaces).
@@ -533,9 +533,27 @@ const SANCT_INTRO={
  ko:"성인들의 생애를, 라틴어로 이야기하고 당신의 수준에 맞췄습니다.",
  ja:"聖人たちの生涯を、ラテン語で語り、あなたのレベルに合わせて。"
 };
+const DESC_EX3={
+ es:"Lleva tu latín al nivel de los Padres, con lecturas patrísticas y ejercicios de Vı̄dimus et audı̄vimus.",
+ en:"Take your Latin to the level of the Fathers, with patristic readings and exercises from Vı̄dimus et audı̄vimus.",
+ la:"Latı̄nitātem tuam ad Patrēs prōvehe, lēctiōnibus patristicı̄s et exercitiı̄s «Vı̄dimus et audı̄vimus».",
+ de:"Bring dein Latein auf das Niveau der Kirchenväter, mit patristischen Lesestücken und Übungen zu Vı̄dimus et audı̄vimus.",
+ fr:"Porte ton latin au niveau des Pères, avec des lectures patristiques et des exercices de Vı̄dimus et audı̄vimus.",
+ it:"Porta il tuo latino al livello dei Padri, con letture patristiche ed esercizi di Vı̄dimus et audı̄vimus.",
+ pt:"Leva o teu latim ao nível dos Padres, com leituras patrísticas e exercícios de Vı̄dimus et audı̄vimus.",
+ ro:"Du-ți latina la nivelul Părinților, cu lecturi patristice și exerciții din Vı̄dimus et audı̄vimus.",
+ pl:"Podnieś swoją łacinę do poziomu Ojców, dzięki lekturom patrystycznym i ćwiczeniom do Vı̄dimus et audı̄vimus.",
+ hr:"Podigni svoj latinski na razinu otaca, uz patrističke tekstove i vježbe uz Vı̄dimus et audı̄vimus.",
+ hu:"Emeld latintudásod az egyházatyák szintjére patrisztikus olvasmányokkal és a Vı̄dimus et audı̄vimus gyakorlataival.",
+ el:"Ανέβασε τα λατινικά σου στο επίπεδο των Πατέρων, με πατερικά αναγνώσματα και ασκήσεις του Vı̄dimus et audı̄vimus.",
+ tl:"Iangat ang iyong Latin sa antas ng mga Ama, sa mga babasahing patristiko at pagsasanay mula sa Vı̄dimus et audı̄vimus.",
+ ko:"교부들의 수준으로 라틴어를 끌어올리세요. 『Vı̄dimus et audı̄vimus』의 교부 문헌 읽기와 연습 문제로.",
+ ja:"教父たちのレベルへ。『Vı̄dimus et audı̄vimus』の教父文献の読解と練習問題で、ラテン語を高めます。"
+};
 Object.keys(T).forEach(function(l){
   if(PATRUM_INTRO[l]) T[l].patrum_intro=PATRUM_INTRO[l];
   if(SANCT_INTRO[l])  T[l].sanctorum_intro=SANCT_INTRO[l];
+  if(DESC_EX3[l])     T[l].desc_ex3=DESC_EX3[l];
 });
 
 /* ---------- Ficha de volumen de las colecciones Patrēs ---------- */
