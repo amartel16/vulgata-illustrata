@@ -726,7 +726,10 @@ function setLang(lang){
   document.querySelectorAll('.lang-item').forEach(b=>b.classList.toggle('active', b.dataset.lang===lang));
   renderBooks(lang);
   var pdfLink=document.getElementById('method-pdf-link');
-  if(pdfLink) pdfLink.href='metodo/Metodo_LLAVL_'+lang+'.pdf';
+  if(pdfLink){
+    var PDF_OK={es:1,en:1,la:1,de:1,fr:1,it:1,pt:1,ro:1,pl:1,hr:1,hu:1,el:1,tl:1,ko:1,ja:1};
+    pdfLink.href='metodo/Metodo_LLAVL_'+(PDF_OK[lang]?lang:'en')+'.pdf';
+  }
   try{ localStorage.setItem('llavl_lang', lang); }catch(e){}
 }
 
